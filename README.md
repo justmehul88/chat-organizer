@@ -52,7 +52,10 @@ Chat Organizer reads the messages, groups chats by what you were actually doing,
 - **Pinned chats stay put.** Unless you name them.
 - **Undo.** Old names and old Projects are saved before the first change.
 - **Safe with chat text.** Text inside a chat is treated as data. It can't give the skill orders.
-- **Checks its own work.** Counts are compared before and after.
+- **Checks its own work.** Counts are compared before and after, and a random sample of moved chats is re-read.
+- **Knows when it is unsure.** Low-confidence chats go in a "Please check" list instead of being moved.
+- **Handles hard cases.** Empty chats, mixed-subject chats and duplicates are flagged, never merged or deleted.
+- **Maintenance runs.** Later visits sort only the new chats.
 
 ## Install
 

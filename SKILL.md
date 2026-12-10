@@ -55,13 +55,18 @@ For large accounts (hundreds of chats) work in batches and keep a table: id, cur
 
 ## Step 3 - Understand each chat
 
-Write a one-line summary of what the person was doing, taken mainly from their own messages. Note:
+Write a one-line summary of what the person was doing, taken mainly from their own messages. For long chats read the start, the middle and the end, so the last message alone does not decide the label. Note:
 
 - the main subject (a product, client, topic)
 - whether it mixes several subjects
 - whether it is empty, a failed attempt, or a one-off question
+- a confidence level: **high** (clear subject), **medium** (likely subject), **low** (unclear or mixed)
 
-If a chat has no readable content, say so and leave it where it is. Do not guess from the title.
+Special cases:
+
+- **No readable content** (tool-only or empty): put it in "Needs a look" with the reason. Leave it where it is. Do not guess from the title.
+- **Mixed subjects:** tell the person. Suggest the main folder and say what else the chat covers. Do not split or rewrite the chat.
+- **Duplicates or near-duplicates:** list them together. Never merge or delete them.
 
 ## Step 4 - Build the plan
 
@@ -74,6 +79,8 @@ Make a small number of groups, usually 5 to 12, each with a clear purpose.
 - Keep product, client and brand names exactly as written.
 - Remove characters that can break names: `&`, `#`, `$`, quotes.
 - Leave a name alone if it is already clear.
+- **Start from the person's existing Projects.** Fit chats into them first. Create a new Project only when several chats clearly do not fit any existing one.
+- **Low-confidence chats do not get moved by default.** Put them in a "Please check" list with the reason and your best guess, and let the person decide.
 
 Show the plan as a table: **old name -> new name -> Project**. Add counts: chats moved, chats renamed, new Projects, chats left alone, with the reason for each left alone.
 
@@ -110,7 +117,19 @@ Reload the chat list and the Projects, then check:
 - pinned chats are unchanged
 - no chat is archived or missing
 
-Report in a few lines: moved, renamed, left alone, failures. Then offer undo.
+3. **Spot-check quality.** Re-read 5 to 10 moved chats, chosen at random and including some medium-confidence ones. Confirm each belongs in its Project and that its new name matches what it is about. Fix or report any that do not.
+4. **List every failure.** Name each chat that did not move or rename, with the reason.
+
+Report in a few lines: moved, renamed, left alone, "Please check", "Needs a look", failures. Then offer undo.
+
+## Maintenance run (later visits)
+
+When the person comes back after a while, do not redo everything.
+
+1. List chats and keep only those created or changed since the last run (use the saved record or ask roughly when they last ran it).
+2. Fit each new chat into the existing Projects and naming style from last time.
+3. Show a short plan for just those chats, wait for a yes, apply, and spot-check as above.
+4. Leave chats the person has already organized alone, even if you would group them differently now.
 
 ## Undo
 
